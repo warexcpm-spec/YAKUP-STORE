@@ -1,1 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="YakupStore resmi sayfası. Coin, Para, Araba ve Hesap kategorileriyle dijital mağaza." />
+  <title>YakupStore | Yeni Nesil Dijital Mağaza</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ys-bg-dark: #04150d;
+      --ys-emerald: #10b981;
+      --ys-mint: #ecfdf5;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--ys-bg-dark);
+      color: #064e3b;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .flame-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.36) 0%, rgba(4, 21, 13, 0.92) 62%, #020b07 100%);
+    }
+
+    .flame-glow-base {
+      position: absolute;
+      left: -15%;
+      right: -15%;
+      bottom: -8%;
+      height: 44%;
+      background:
+        radial-gradient(ellipse at 25% 85%, rgba(255, 255, 255, 0.45) 0%, rgba(52, 211, 153, 0.35) 35%, transparent 70%),
+        radial-gradient(ellipse at 50% 90%, rgba(255, 255, 255, 0.65) 0%, rgba(16, 185, 129, 0.52) 38%, transparent 72%),
+        radial-gradient(ellipse at 78% 85%, rgba(255, 255, 255, 0.45) 0%, rgba(52, 211, 153, 0.35) 35%, transparent 70%);
+      filter: blur(22px);
+      animation: basePulse 3.4s ease-in-out infinite alternate;
+    }
+
+    .flame-tongue {
+      position: absolute;
+      bottom: -48px;
+      border-radius: 55% 45% 42% 58% / 75% 75% 25% 25%;
+      transform-origin: bottom center;
+      filter: blur(1.5px);
+      animation: riseFlame var(--dur, 4.2s) ease-in infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0;
+    }
+
+    .flame-green {
+      background: linear-gradient(to top, #059669 0%, #10b981 42%, #6ee7b7 78%, rgba(255, 255, 255, 0.92) 100%);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
+    }
+
+    .flame-white {
+      background: linear-gradient(to top, #10b981 0%, #a7f3d0 32%, #ffffff 75%, rgba(255, 255, 255, 0.98) 100%);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.72);
+    }
+
+    @keyframes riseFlame {
+      0% {
+        transform: translate3d(0, 12px, 0) scaleX(1) scaleY(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: var(--peak-opacity, 0.88);
+      }
+      52% {
+        transform: translate3d(var(--sway, 14px), -36vh, 0) scaleX(0.84) scaleY(1.15) rotate(var(--tilt, 6deg));
+        opacity: calc(var(--peak-opacity, 0.88) * 0.85);
+      }
+      85% {
+        opacity: 0.25;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 14px) * -0.65), -78vh, 0) scaleX(0.45) scaleY(1.3) rotate(calc(var(--tilt, 6deg) * -1));
+        opacity: 0;
+      }
+    }
+
+    @keyframes basePulse {
+      0% { transform: scaleY(0.92); opacity: 0.78; }
+      100% { transform: scaleY(1.08); opacity: 1; }
+    }
+
+    .perspective-wrap {
+      perspective: 1100px;
+    }
+
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      will-change: transform;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="flameStage" class="flame-stage" aria-hidden="true">
+    <div class="flame-glow-base"></div>
+  </div>
+
+  <!-- YakupStore İsim Güvenlik Kilidi Ekranı -->
+  <div id="securityLockScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-red-950/95 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-3xl bg-white border-2 border-red-500 p-6 text-center shadow-2xl">
+      <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-100 text-3xl text-red-600">
+        🚫
+      </div>
+      <h2 class="text-xl font-black text-red-700">GİRİŞ ENGELLENDİ</h2>
+      <p class="mt-2 text-sm font-medium text-slate-700 leading-relaxed">
+        <strong>YakupStore</strong> marka adını veya benzerini kimse kullanamaz. Bu ismi kullandığın için siteye girişin engellendi.
+      </p>
+      <button
+        id="resetLockBtn"
+        type="button"
+        class="mt-5 w-full rounded-2xl bg-red-600 hover:bg-red-700 active:scale-[0.99] py-3 text-sm font-bold text-white transition cursor-pointer"
+      >
+        Başka Bir Adla Tekrar Dene
+      </button>
+    </div>
+  </div>
+
+  <!-- Yakında Sizlerle Modal Penceresi -->
+  <div id="comingSoonModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full max-w-xs rounded-3xl bg-white border border-emerald-200 p-6 text-center shadow-2xl">
+      <div id="modalCategoryBadge" class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+        KATEGORİ
+      </div>
+      <div id="modalCategoryIcon" class="mx-auto my-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-3xl text-white shadow-lg shadow-emerald-500/30">
+        ✨
+      </div>
+      <h3 class="text-2xl font-black text-emerald-950">Yakında sizlerle!</h3>
+      <p class="mt-2 text-sm text-emerald-800/80">
+        Bu bölüm şu anda hazırlanıyor. Çok yakında <strong>YakupStore</strong> güvencesiyle aktif olacak.
+      </p>
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="mt-5 w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition cursor-pointer"
+      >
+        Tamam
+      </button>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto flex h-[100dvh] w-full max-w-md flex-col overflow-hidden">
+    <!-- GİRİŞ / KAYDOL EKRANI -->
+    <section id="authScreen" class="flex h-full w-full flex-col justify-center overflow-y-auto no-scrollbar px-4 py-5">
+      <div class="perspective-wrap w-full">
+        <div id="authCard3D" class="card-3d rounded-[28px] bg-white/95 backdrop-blur-md border border-emerald-200/90 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          <div class="text-center">
+            <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-extrabold text-emerald-700 shadow-sm">
+              <span>Hoşgeldiniz 👋</span>
+            </div>
+            <div class="mt-2.5 flex items-center justify-center gap-2.5">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-xl text-white shadow-md shadow-emerald-600/25">
+                🔥
+              </div>
+              <h1 class="text-2xl font-black tracking-tight text-emerald-950">
+                Yakup<span class="text-emerald-600">Store</span>
+              </h1>
+            </div>
+            <p class="mt-1 text-xs font-medium text-emerald-800/75">
+              3D Perspektif • Kalıcı Hafızalı &amp; Marka Korumalı Dijital Mağaza
+            </p>
+          </div>
+
+          <!-- Yan Yana Giriş Yap ve Kaydol Sekmeleri -->
+          <div class="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl bg-emerald-50 p-1.5 border border-emerald-200/80">
+            <button
+              id="tabLoginBtn"
+              type="button"
+              class="flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold bg-emerald-600 text-white shadow-sm transition cursor-pointer"
+            >
+              Giriş Yap
+            </button>
+            <button
+              id="tabRegisterBtn"
+              type="button"
+              class="flex-1 min-w-0 whitespace-nowrap rounded-xl py-2.5 px-3 text-sm font-extrabold text-emerald-800 hover:bg-white/70 transition cursor-pointer"
+            >
+              Kaydol
+            </button>
+          </div>
+
+          <!-- Hafızadaki Hesaplar -->
+          <div id="savedAccountsBox" class="hidden mt-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 p-2.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1.5">
+              Hafızadaki Hesaplar
+            </div>
+            <div id="savedAccountsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Giriş Formu -->
+          <form id="loginForm" class="mt-4 space-y-3">
+            <div>
+              <label for="loginUsername" class="block text-xs font-bold text-emerald-900 mb-1">
+                KULLANICI ADINIZ
+              </label>
+              <input
+                id="loginUsername"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="Örn: ahmet_yilmaz"
+                class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+              />
+            </div>
+            <div>
+              <label for="loginPassword" class="block text-xs font-bold text-emerald-900 mb-1">
+                ŞİFRENİZ
+              </label>
+              <div class="relative">
+                <input
+                  id="loginPassword"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 pr-14 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                />
+                <button
+                  type="button"
+                  data-pass-target="loginPassword"
+                  class="pass-toggle-btn absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-700 hover:text-emerald-950 cursor-pointer"
+                >
+                  Göster
+                </button>
+              </div>
+            </div>
+
+            <p id="loginErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"></p>
+
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+            >
+              Giriş Yap →
+            </button>
+          </form>
+
+          <!-- Kaydol Formu -->
+          <form id="registerForm" class="hidden mt-4 space-y-3">
+            <div>
+              <label for="regName" class="block text-xs font-bold text-emerald-900 mb-1">
+                ADINIZ
+              </label>
+              <input
+                id="regName"
+                type="text"
+                required
+                placeholder="Adınızı yazın"
+                class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+              />
+            </div>
+            <div>
+              <label for="regUsername" class="block text-xs font-bold text-emerald-900 mb-1">
+                KULLANICI ADINIZ
+              </label>
+              <input
+                id="regUsername"
+                type="text"
+                required
+                placeholder="Örn: oyuncu_01"
+                class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+              />
+            </div>
+            <div>
+              <label for="regPassword" class="block text-xs font-bold text-emerald-900 mb-1">
+                ŞİFRE OLUŞTURUN
+              </label>
+              <div class="relative">
+                <input
+                  id="regPassword"
+                  type="password"
+                  required
+                  minlength="4"
+                  placeholder="En az 4 karakter"
+                  class="w-full rounded-2xl border border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 pr-14 text-sm font-medium text-emerald-950 placeholder:text-emerald-800/40 focus:border-emerald-500 focus:bg-white focus:outline-none transition"
+                />
+                <button
+                  type="button"
+                  data-pass-target="regPassword"
+                  class="pass-toggle-btn absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-emerald-700 hover:text-emerald-950 cursor-pointer"
+                >
+                  Göster
+                </button>
+              </div>
+            </div>
+
+            <p id="registerErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"></p>
+
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] py-3 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition cursor-pointer"
+            >
+              Hesap Oluştur &amp; Kaydol →
+            </button>
+          </form>
+
+          <!-- Misafir Girişi -->
+          <div class="mt-3.5 text-center">
+            <button
+              id="guestEntryBtn"
+              type="button"
+              class="text-xs font-bold text-emerald-700 underline underline-offset-4 hover:text-emerald-950 transition cursor-pointer"
+            >
+              Standart Misafir Girişi ile Keşfet
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANA UYGULAMA EKRANI -->
+    <main id="appScreen" class="hidden flex h-full w-full flex-col overflow-hidden">
+      <header class="flex shrink-0 items-center justify-between gap-2 px-4 pt-3 pb-2.5 bg-emerald-950/75 backdrop-blur-md border-b border-emerald-400/20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-lg text-white shadow">
+            🔥
+          </div>
+          <div class="min-w-0">
+            <div class="text-base font-black tracking-tight text-white leading-none">
+              Yakup<span class="text-emerald-300">Store</span>
+            </div>
+            <div class="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-200/90">
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+              <span>Hafıza Aktif</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="headerProfileBtn"
+          type="button"
+          class="flex shrink-0 items-center gap-2 rounded-full bg-white/95 hover:bg-white px-2.5 py-1 text-xs font-extrabold text-emerald-950 shadow transition cursor-pointer"
+        >
+          <img
+            id="headerAvatarImg"
+            src=""
+            alt="Profil"
+            class="hidden h-6 w-6 rounded-full object-cover border border-emerald-500"
+          />
+          <span
+            id="headerAvatarFallback"
+            class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-black text-white"
+          >
+            U
+          </span>
+          <span id="headerUsernameText" class="max-w-[100px] truncate">@kullanici</span>
+        </button>
+      </header>
+
+      <div class="relative flex-1 overflow-y-auto no-scrollbar px-4 py-3.5">
+        <!-- 1. ANA SAYFA (4 KATEGORİ) -->
+        <section id="tabHome" class="space-y-3.5 pb-4">
+          <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-emerald-200/90 p-4 shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">
+                  Kategoriler
+                </p>
+                <h2 class="text-lg font-black text-emerald-950 mt-0.5">
+                  Ne arıyorsun, <span id="homeGreetingName">Dostum</span>?
+                </h2>
+              </div>
+              <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-extrabold text-emerald-800">
+                4 Bölüm
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-emerald-800/75">
+              Aşağıdaki 4 kategoriden birine dokunabilirsin.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              data-cat="Coin"
+              data-icon="🪙"
+              data-badge="COİN KATEGORİSİ"
+              class="category-card-btn group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl group-hover:scale-105 transition">
+                🪙
+              </div>
+              <div class="mt-4">
+                <div class="text-base font-black text-emerald-950">Coin</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 mt-0.5">Yakında sizlerle</div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-cat="Para"
+              data-icon="💵"
+              data-badge="PARA KATEGORİSİ"
+              class="category-card-btn group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl group-hover:scale-105 transition">
+                💵
+              </div>
+              <div class="mt-4">
+                <div class="text-base font-black text-emerald-950">Para</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 mt-0.5">Yakında sizlerle</div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-cat="Araba"
+              data-icon="🚗"
+              data-badge="ARABA KATEGORİSİ"
+              class="category-card-btn group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl group-hover:scale-105 transition">
+                🚗
+              </div>
+              <div class="mt-4">
+                <div class="text-base font-black text-emerald-950">Araba</div>
+                <div class="text-[11px] font-semibold text-emerald-700/80 mt-0.5">Yakında sizlerle</div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-cat="Hesap"
+              data-icon="🎮"
+              data-badge="HESAP KATEGORİSİ"
+              class="category-card-btn group flex flex-col items-start justify-between rounded-3xl bg-white/95 hover:bg-white active:scale-[0.98] border border-emerald-200 p-4 text-left shadow-lg transition cursor-pointer"
+            >
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emeral
