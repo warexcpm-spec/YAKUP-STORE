@@ -7,7 +7,7 @@
   <title>YakupStore</title>
   <style>
     :root {
-      --bg-dark: #03130b;
+      --bg-dark: #03120a;
       --bg-mid: #062818;
       --emerald: #10b981;
       --emerald-bright: #34d399;
@@ -33,15 +33,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Yeşil ve Beyaz Alev Arka Planı */
     .flame-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.38) 0%, rgba(6, 40, 24, 0.9) 55%, var(--bg-dark) 100%);
+      background: radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.4) 0%, rgba(6, 40, 24, 0.92) 56%, var(--bg-dark) 100%);
     }
 
     .flame-glow-base {
@@ -51,9 +49,9 @@
       bottom: -10%;
       height: 44%;
       background:
-        radial-gradient(ellipse at 24% 85%, rgba(255, 255, 255, 0.45) 0%, rgba(52, 211, 153, 0.34) 38%, transparent 72%),
-        radial-gradient(ellipse at 50% 90%, rgba(255, 255, 255, 0.68) 0%, rgba(16, 185, 129, 0.52) 40%, transparent 72%),
-        radial-gradient(ellipse at 76% 85%, rgba(255, 255, 255, 0.45) 0%, rgba(52, 211, 153, 0.34) 38%, transparent 72%);
+        radial-gradient(ellipse at 24% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%),
+        radial-gradient(ellipse at 50% 90%, rgba(255, 255, 255, 0.72) 0%, rgba(16, 185, 129, 0.54) 40%, transparent 72%),
+        radial-gradient(ellipse at 76% 85%, rgba(255, 255, 255, 0.48) 0%, rgba(52, 211, 153, 0.35) 38%, transparent 72%);
       filter: blur(22px);
       animation: pulseBase 3.2s ease-in-out infinite alternate;
     }
@@ -70,31 +68,20 @@
     }
 
     .flame-green {
-      background: linear-gradient(to top, #059669 0%, #10b981 44%, #6ee7b7 78%, rgba(255, 255, 255, 0.92) 100%);
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.52);
+      background: linear-gradient(to top, #059669 0%, #10b981 44%, #6ee7b7 78%, rgba(255, 255, 255, 0.94) 100%);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
     }
 
     .flame-white {
       background: linear-gradient(to top, #10b981 0%, #a7f3d0 30%, #ffffff 75%, #ffffff 100%);
-      box-shadow: 0 0 26px rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.75);
     }
 
     @keyframes riseFlame {
-      0% {
-        transform: translate3d(0, 10px, 0) scaleX(1) scaleY(0.75);
-        opacity: 0;
-      }
-      15% {
-        opacity: var(--op, 0.86);
-      }
-      55% {
-        transform: translate3d(var(--sway, 12px), -36vh, 0) scaleX(0.84) scaleY(1.16);
-        opacity: calc(var(--op, 0.86) * 0.85);
-      }
-      100% {
-        transform: translate3d(calc(var(--sway, 12px) * -0.6), -78vh, 0) scaleX(0.45) scaleY(1.28);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, 10px, 0) scaleX(1) scaleY(0.75); opacity: 0; }
+      15% { opacity: var(--op, 0.86); }
+      55% { transform: translate3d(var(--sway, 12px), -36vh, 0) scaleX(0.84) scaleY(1.16); opacity: calc(var(--op, 0.86) * 0.85); }
+      100% { transform: translate3d(calc(var(--sway, 12px) * -0.6), -78vh, 0) scaleX(0.45) scaleY(1.28); opacity: 0; }
     }
 
     @keyframes pulseBase {
@@ -102,11 +89,8 @@
       100% { transform: scaleY(1.08); opacity: 1; }
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    /* 100dvh Mobil Uyumlu Ana Çerçeve */
     .app-shell {
       position: relative;
       z-index: 10;
@@ -119,7 +103,6 @@
       overflow: hidden;
     }
 
-    /* 3D Perspektif Giriş / Kaydol Ekranı */
     .auth-screen {
       width: 100%;
       height: 100%;
@@ -133,11 +116,11 @@
 
     .auth-card {
       width: 100%;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       border: 1.5px solid var(--border);
       border-radius: 28px;
       padding: 20px 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out;
     }
@@ -185,9 +168,7 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-title span {
-      color: var(--emerald);
-    }
+    .brand-title span { color: var(--emerald); }
 
     .brand-caption {
       margin: 5px 0 0;
@@ -197,7 +178,6 @@
       opacity: 0.85;
     }
 
-    /* Yan Yana Giriş Yap & Kaydol Sekmeleri */
     .auth-tabs {
       margin-top: 14px;
       display: flex;
@@ -214,23 +194,19 @@
       white-space: nowrap;
       border: none;
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 11px 8px;
       font-size: 13px;
       font-weight: 800;
       color: var(--emerald-deep);
       background: transparent;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      touch-action: manipulation;
     }
 
     .auth-tab.active {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
-    }
-
-    .auth-tab:active {
-      transform: scale(0.98);
     }
 
     .saved-accounts {
@@ -245,16 +221,11 @@
       font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--emerald-dark);
       margin-bottom: 6px;
     }
 
-    .saved-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .saved-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .saved-chip {
       border: 1px solid var(--border);
@@ -267,16 +238,13 @@
       cursor: pointer;
     }
 
-    .field {
-      margin-top: 12px;
-    }
+    .field { margin-top: 12px; }
 
     .field-label {
       display: block;
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
       color: var(--emerald-deep);
       margin-bottom: 5px;
     }
@@ -291,7 +259,6 @@
       font-size: 14px;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .field-input:focus {
@@ -299,9 +266,7 @@
       background: #ffffff;
     }
 
-    .pass-box {
-      position: relative;
-    }
+    .pass-box { position: relative; }
 
     .pass-btn {
       position: absolute;
@@ -339,22 +304,13 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 10px 22px rgba(16, 185, 129, 0.32);
-      transition: transform 0.1s ease, filter 0.15s ease;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.04);
-    }
+    .btn-primary:active { transform: scale(0.985); }
 
-    .btn-primary:active {
-      transform: scale(0.985);
-    }
-
-    .guest-wrap {
-      margin-top: 13px;
-      text-align: center;
-    }
+    .guest-wrap { margin-top: 13px; text-align: center; }
 
     .guest-btn {
       border: none;
@@ -365,10 +321,10 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
-      padding: 4px 6px;
+      touch-action: manipulation;
+      padding: 6px 8px;
     }
 
-    /* Ana Uygulama Ekranı */
     .main-screen {
       width: 100%;
       height: 100%;
@@ -384,46 +340,16 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 14px;
-      background: rgba(4, 34, 21, 0.86);
+      background: rgba(4, 34, 21, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(167, 243, 208, 0.22);
     }
 
-    .top-brand-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .top-title {
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    .top-title span {
-      color: #6ee7b7;
-    }
-
-    .top-sub {
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #a7f3d0;
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #6ee7b7;
-      display: inline-block;
-    }
+    .top-brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .top-title { color: #ffffff; font-size: 16px; font-weight: 900; line-height: 1.1; }
+    .top-title span { color: #6ee7b7; }
+    .top-sub { margin-top: 2px; display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #a7f3d0; }
+    .status-dot { width: 6px; height: 6px; border-radius: 999px; background: #6ee7b7; display: inline-block; }
 
     .profile-pill {
       display: flex;
@@ -437,8 +363,8 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
       max-width: 150px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     .avatar-mini {
@@ -456,14 +382,10 @@
       flex-shrink: 0;
     }
 
-    .scroll-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px;
-    }
+    .scroll-body { flex: 1; overflow-y: auto; padding: 14px; }
 
     .surface-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       border: 1.5px solid var(--border);
       border-radius: 24px;
       padding: 16px;
@@ -479,18 +401,16 @@
 
     .cat-card {
       border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
       padding: 16px;
       text-align: left;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
-      transition: transform 0.12s ease, box-shadow 0.15s ease;
     }
 
-    .cat-card:active {
-      transform: scale(0.97);
-    }
+    .cat-card:active { transform: scale(0.97); }
 
     .cat-icon-box {
       width: 46px;
@@ -506,26 +426,10 @@
       color: var(--emerald-dark);
     }
 
-    .cat-name {
-      margin-top: 12px;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--emerald-deep);
-    }
+    .cat-name { margin-top: 12px; font-size: 16px; font-weight: 900; color: var(--emerald-deep); }
+    .cat-note { margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--emerald-dark); }
 
-    .cat-note {
-      margin-top: 2px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--emerald-dark);
-    }
-
-    .empty-center {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .empty-center { height: 100%; display: flex; align-items: center; justify-content: center; }
 
     .photo-panel {
       display: flex;
@@ -550,16 +454,9 @@
       justify-content: center;
       font-size: 32px;
       font-weight: 900;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
     }
 
-    .photo-btns {
-      margin-top: 12px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .photo-btns { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
     .btn-sm-green {
       border: none;
@@ -570,6 +467,7 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .btn-sm-red {
@@ -581,6 +479,7 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .btn-secondary {
@@ -594,6 +493,7 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .bottom-bar {
@@ -602,7 +502,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       padding: 8px 10px;
-      background: rgba(4, 34, 21, 0.92);
+      background: rgba(4, 34, 21, 0.94);
       backdrop-filter: blur(12px);
       border-top: 1px solid rgba(167, 243, 208, 0.22);
     }
@@ -610,22 +510,20 @@
     .nav-item {
       border: none;
       border-radius: 14px;
-      padding: 9px 6px;
+      padding: 10px 6px;
       background: transparent;
       color: #d1fae5;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
     }
 
     .nav-item.active {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
     }
 
-    /* Modallar */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -649,9 +547,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .lock-card {
-      border: 2px solid #ef4444;
-    }
+    .lock-card { border: 2px solid #ef4444; }
 
     .btn-danger {
       margin-top: 14px;
@@ -664,11 +560,11 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      touch-action: manipulation;
     }
   </style>
 </head>
 <body>
-  <!-- Yeşil ve Beyaz Alevler -->
   <div id="flameStage" class="flame-stage" aria-hidden="true">
     <div class="flame-glow-base"></div>
   </div>
@@ -681,11 +577,11 @@
       <p style="margin:0;font-size:13px;color:#334155;line-height:1.5;">
         <strong>YakupStore</strong> marka adını veya benzerini kimse kullanamaz. Bu ismi kullandığın için siteye girişin engellendi.
       </p>
-      <button id="resetLockBtn" type="button" class="btn-danger">Başka Bir Adla Tekrar Dene</button>
+      <button type="button" onclick="ysResetLock()" class="btn-danger">Başka Bir Adla Tekrar Dene</button>
     </div>
   </div>
 
-  <!-- Yakında Sizlerle Penceresi -->
+  <!-- Yakında Sizlerle Modalı -->
   <div id="comingSoonModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <span id="modalBadge" class="welcome-pill">KATEGORİ</span>
@@ -694,7 +590,7 @@
       <p style="margin:0;font-size:13px;color:#065f46;line-height:1.5;">
         Bu bölüm şu anda hazırlanıyor. Çok yakında <strong>YakupStore</strong> güvencesiyle aktif olacak.
       </p>
-      <button id="closeModalBtn" type="button" class="btn-primary">Tamam</button>
+      <button type="button" onclick="ysCloseModal()" class="btn-primary">Tamam</button>
     </div>
   </div>
 
@@ -711,20 +607,17 @@
           <p class="brand-caption">3D Perspektif • Kalıcı Hafızalı &amp; Marka Korumalı Dijital Mağaza</p>
         </div>
 
-        <!-- Yan Yana Giriş Yap / Kaydol -->
         <div class="auth-tabs">
-          <button id="tabLoginBtn" type="button" class="auth-tab active">Giriş Yap</button>
-          <button id="tabRegisterBtn" type="button" class="auth-tab">Kaydol</button>
+          <button id="tabLoginBtn" type="button" onclick="ysSwitchAuth('login')" class="auth-tab active">Giriş Yap</button>
+          <button id="tabRegisterBtn" type="button" onclick="ysSwitchAuth('register')" class="auth-tab">Kaydol</button>
         </div>
 
-        <!-- Hafızadaki Hesaplar -->
         <div id="savedAccountsBox" class="saved-accounts hidden">
           <div class="saved-accounts-title">Hafızadaki Hesaplar</div>
           <div id="savedAccountsList" class="saved-chips"></div>
         </div>
 
-        <!-- Giriş Formu -->
-        <form id="loginForm">
+        <form id="loginForm" onsubmit="ysHandleLogin(event)">
           <div class="field">
             <label for="loginUsername" class="field-label">Kullanıcı Adınız</label>
             <input id="loginUsername" type="text" required autocomplete="username" placeholder="Örn: ahmet_yilmaz" class="field-input" />
@@ -733,15 +626,14 @@
             <label for="loginPassword" class="field-label">Şifreniz</label>
             <div class="pass-box">
               <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="field-input" style="padding-right:62px;" />
-              <button type="button" class="pass-btn" data-target="loginPassword">Göster</button>
+              <button type="button" onclick="ysTogglePass('loginPassword', this)" class="pass-btn">Göster</button>
             </div>
           </div>
           <div id="loginError" class="error-msg hidden"></div>
           <button type="submit" class="btn-primary">Giriş Yap →</button>
         </form>
 
-        <!-- Kaydol Formu -->
-        <form id="registerForm" class="hidden">
+        <form id="registerForm" onsubmit="ysHandleRegister(event)" class="hidden">
           <div class="field">
             <label for="regName" class="field-label">Adınız</label>
             <input id="regName" type="text" required placeholder="Adınızı yazın" class="field-input" />
@@ -754,3 +646,31 @@
             <label for="regPassword" class="field-label">Şifre Oluşturun</label>
             <div class="pass-box">
               <input id="regPassword" type="password" required minlength="4" placeholder="En az 4 karakter" class="field-input" style="padding-right:62px;" />
+              <button type="button" onclick="ysTogglePass('regPassword', this)" class="pass-btn">Göster</button>
+            </div>
+          </div>
+          <div id="registerError" class="error-msg hidden"></div>
+          <button type="submit" class="btn-primary">Hesap Oluştur &amp; Kaydol →</button>
+        </form>
+
+        <div class="guest-wrap">
+          <button type="button" onclick="ysGuestLogin()" class="guest-btn">Standart Misafir Girişi ile Keşfet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANA UYGULAMA EKRANI -->
+    <main id="appScreen" class="main-screen hidden">
+      <header class="top-header">
+        <div class="top-brand-left">
+          <div class="brand-badge" style="width:34px;height:34px;font-size:16px;border-radius:11px;">🔥</div>
+          <div>
+            <div class="top-title">Yakup<span>Store</span></div>
+            <div class="top-sub">
+              <span class="status-dot"></span>
+              <span>Hafıza Aktif</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="ysSwitchTab('profile')" cla
